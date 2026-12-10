@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eltham Auto Centre</title>
+<meta name="claude:search" content="A cinematic homepage for an Eltham garage. A green coupe is scrubbed frame by frame as you scroll, peeling back into its chassis and exploded components, then the page moves on to an interactive services diagram with blinking hotspots, rolling gears that open into service cards, a review ticker, an animated isometric map where a car drives to the workshop, and booking. Dark film sections alternate with warm off-white editorial ones.">
+<meta name="description" content="Eltham Auto Centre: diagnostics, servicing and repairs in Eltham, South East London.">
+<meta name="theme-color" content="#0c0e0d">
+<link rel="preload" as="image" href="assets/img/poster-hero.webp">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-latin-500-normal.woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="hdr">
+  <div class="hdr__bar">
+    <a class="hdr__logo" href="#top" aria-label="Eltham Auto Centre, home"><img src="assets/img/logo.png" alt="Eltham Auto Centre" width="944" height="169"></a>
+    <nav class="hdr__nav" aria-label="Primary">
+      <a href="#top">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Our Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn--yellow btn--sm hdr__cta" href="#book" data-book>Book a Service</a>
+    <button class="hdr__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" aria-hidden="true">
+  <nav aria-label="Mobile">
+    <a href="#top">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#work">Our Work</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="mnav__foot">
+    <a class="btn btn--yellow" href="#book" data-book>Book a Service</a>
+    <p class="mnav__meta"><span class="ph">Phone number</span> · Eltham, London SE9</p>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ============ HERO + CINEMATIC FILM (one continuous scroll-scrubbed sequence) ============ -->
+<section class="film" id="top" aria-label="Eltham Auto Centre film">
+  <div class="film__stage">
+    <canvas class="film__canvas" id="filmCanvas" aria-hidden="true"></canvas>
+    <div class="film__shade" aria-hidden="true"></div>
+
+    <div class="hero" id="hero">
+      <p class="label">Eltham Auto Centre</p>
+      <h1 class="hero__title"><span class="ln"><span>Engineered for</span></span> <span class="ln"><span>the road ahead.</span></span></h1>
+      <p class="hero__sub">Professional automotive care, precision engineering and expert vehicle maintenance.</p>
+      <div class="hero__btns">
+        <a class="btn btn--light" href="#services">Explore Our Services</a>
+        <a class="btn btn--yellow" href="#book" data-book>Book a Service</a>
+      </div>
+    </div>
+    <div class="scrollcue" id="scrollcue" aria-hidden="true"><span>Scroll</span><i></i></div>
+
+    <!-- story chapters (positions chosen from frame review so text sits in empty space) -->
+    <div class="chap chap--bl" data-from="0.20" data-to="0.40">
+      <p class="label label--y">The arrival</p>
+      <h2 class="chap__title">Every great drive starts with precision.</h2>
+      <p>The right expertise makes all the difference.</p>
+    </div>
+    <div class="chap chap--bc" data-from="0.50" data-to="0.70">
+      <p class="label label--y">The transformation</p>
+      <h2 class="chap__title">Beyond what meets the eye.</h2>
+      <p>True automotive expertise starts beneath the surface.</p>
+    </div>
+    <div class="chap chap--end" data-from="0.83" data-to="1.2">
+      <p class="label label--y">The engineering</p>
+      <h2 class="chap__title">Precision in every component.</h2>
+      <p>Every detail matters. Every component has a purpose.</p>
+    </div>
+
+    <div class="callouts" id="callouts" aria-hidden="true"></div>
+
+    <ol class="film__rail" aria-hidden="true">
+      <li data-at="0"><b>01</b>Arrival</li><li data-at="0.45"><b>02</b>Transformation</li><li data-at="0.74"><b>03</b>Engineering</li><li data-at="1"><b>04</b>Workshop</li>
+    </ol>
+  </div>
+
+  <!-- Static fallback: shown with reduced motion or if scripts fail -->
+  <div class="film__static">
+    <figure><img src="assets/img/still-140.webp" alt="Green performance coupe under workshop lights" loading="lazy" width="1280" height="720"><figcaption><h2>Every great drive starts with precision.</h2><p>The right expertise makes all the difference.</p></figcaption></figure>
+    <figure><img src="assets/img/still-280.webp" alt="The coupe's bodywork turning into its chassis frame" loading="lazy" width="1280" height="720"><figcaption><h2>Beyond what meets the eye.</h2><p>True automotive expertise starts beneath the surface.</p></figcaption></figure>
+    <figure><img src="assets/img/skeleton.webp" alt="Exploded view of the coupe's suspension, brakes, engine and radiator" loading="lazy" width="1280" height="720"><figcaption><h2>Precision in every component.</h2><p>Every detail matters. Every component has a purpose.</p></figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 4 — THE WORKSHOP ============ -->
+<section class="shop" id="shop" aria-labelledby="shopTitle">
+  <div class="shop__stage">
+    <div class="shop__frame" id="shopFrame">
+      <img src="assets/img/workshop-shop.webp" alt="Technician working in the engine bay of a green car in the workshop" width="1344" height="768" loading="lazy">
+    </div>
+    <div class="shop__copy">
+      <p class="label label--y">The workshop</p>
+      <h2 class="h2" id="shopTitle">Expert hands. <br>Real work.</h2>
+      <p>From diagnostics to repairs, trust the people who understand your vehicle.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES — INTERACTIVE VEHICLE ============ -->
+<section class="svc" id="services" aria-labelledby="svcTitle">
+  <div class="wrap svc__head">
+    <p class="label label--y">Services</p>
+    <h2 class="h2" id="svcTitle">Every system, understood.</h2>
+    <p class="svc__intro">Hover over the points on the car to see how we look after each part of it.</p>
+  </div>
+  <div class="svc__fig" id="svcFig">
+    <div class="svc__stage" id="svcStage">
+      <img src="assets/img/services-car.webp" alt="Green coupe with a transparent body showing its engine, suspension, brakes and drivetrain" width="1792" height="1024" loading="lazy">
+      <!-- hotspots injected from SERVICES data -->
+    </div>
+    <div class="svc__card" id="svcCard" role="region" aria-live="polite" aria-label="Service details"></div>
+  </div>
+  <p class="wrap note">Service list adapted from the reference site's categories — confirm the final list with the client before launch.</p>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about light" id="about" aria-labelledby="aboutTitle">
+  <div class="wrap about__grid">
+    <p class="label label--g about__tag reveal">About Eltham</p>
+    <h2 class="h2 about__title reveal" id="aboutTitle">Built around expertise. <br>Driven by passion.</h2>
+    <div class="about__copy reveal">
+      <p class="lead">Eltham Auto Centre looks after cars from across Eltham and South East London — from routine servicing to fault diagnosis and repairs.</p>
+      <p>We find the cause before we replace a part, explain the work in plain terms and hand the car back when it is right. <span class="ph">Add founding year and short history</span> <span class="ph">Add team / technician qualifications</span></p>
+      <a class="link" href="#contact">Visit the workshop <i aria-hidden="true">→</i></a>
+    </div>
+    <figure class="about__img about__img--main">
+      <div class="par"><img src="assets/img/workshop.webp" alt="Technician working in the engine bay" width="627" height="350" loading="lazy"></div>
+      <figcaption>In the workshop, Eltham</figcaption>
+    </figure>
+    <figure class="about__img about__img--side">
+      <div class="par"><img src="assets/img/still-140.webp" alt="Green coupe under workshop lighting" width="1280" height="720" loading="lazy"></div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section class="why light light--white" aria-labelledby="whyTitle">
+  <div class="wrap why__grid">
+    <div class="why__aside">
+      <p class="label label--g">Why choose us</p>
+      <h2 class="h2" id="whyTitle">Care you can see in the details.</h2>
+    </div>
+    <ul class="why__list" role="list">
+      <li class="reveal"><h3>Experienced technicians</h3><p>Cars are looked after by people who work on them every day. <span class="ph">Add years of experience if verified</span></p></li>
+      <li class="reveal"><h3>Professional diagnostics</h3><p>Fault codes and live data are read before any part is changed, so you pay for the fix, not the guesswork.</p></li>
+      <li class="reveal"><h3>Quality workmanship</h3><p>Each job is finished to the vehicle's own specification and checked before it leaves.</p></li>
+      <li class="reveal"><h3>Attention to detail</h3><p>The small things — torque settings, fluid grades, a clean interior — are treated as part of the job.</p></li>
+      <li class="reveal"><h3>Customer-focused service</h3><p>Clear explanations, an agreed scope of work, and no surprises at collection.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ OUR WORK — 3D FOLDER ============ -->
+<section class="work" id="work" aria-labelledby="workTitle">
+  <div class="work__bg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="work__stage">
+    <div class="work__head wrap">
+      <p class="label label--y">Our work</p>
+      <h2 class="h2" id="workTitle">The work we do every day.</h2>
+      <p class="work__sub">The jobs drivers bring us most, done properly from first check to final test.</p>
+    </div>
+    <div class="gears" id="gears" aria-hidden="true">
+      <svg viewBox="-196 -142 360 286" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="gBig" gradientUnits="userSpaceOnUse" x1="-110" y1="-110" x2="110" y2="110"><stop offset="0" stop-color="#46e083"/><stop offset=".35" stop-color="#18a84a"/><stop offset=".7" stop-color="#0d7432"/><stop offset="1" stop-color="#06411c"/></linearGradient>
+          <linearGradient id="gSmall" gradientUnits="userSpaceOnUse" x1="-72" y1="-72" x2="72" y2="72"><stop offset="0" stop-color="#fff0a8"/><stop offset=".35" stop-color="#f7cc2c"/><stop offset=".7" stop-color="#d9a40c"/><stop offset="1" stop-color="#8a6406"/></linearGradient>
+          <radialGradient id="gHub" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+          <filter id="gShadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+        </defs>
+        <g id="gearBigWrap"><g id="gearBig"></g></g>
+        <g id="gearSmallWrap"><g id="gearSmall"></g></g>
+      </svg>
+    </div>
+    <div class="wcards wrap" id="wcards"></div>
+    <p class="work__hint" id="workHint">Keep scrolling</p>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="rev light light--white" aria-labelledby="revTitle">
+  <div class="wrap rev__grid">
+    <div>
+      <p class="label label--g">Customer reviews</p>
+      <h2 class="h2" id="revTitle">What drivers say.</h2>
+    </div>
+    <div class="rev__body" id="reviews"></div>
+  </div>
+</section>
+
+<!-- ============ LOCATION / CONTACT ============ -->
+<section class="loc" id="contact" aria-labelledby="locTitle">
+  <div class="loc__bg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="loc__head">
+      <p class="label label--y">Contact us</p>
+      <h2 class="h2" id="locTitle">Get in touch.</h2>
+    </div>
+    <form class="cform" id="contactForm" novalidate>
+        <div class="cform__head"><h3 class="cform__title">Send us a message</h3><p>We usually reply within one working day. <span class="ph ph--dark">Confirm response time</span></p></div>
+        <div class="cform__grid">
+          <label>Name<input name="name" required autocomplete="name"></label>
+          <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+          <label>Email<input name="email" type="email" autocomplete="email"></label>
+          <label>Registration<input name="reg" autocomplete="off" placeholder="e.g. AB12 CDE"></label>
+          <label class="full">Message<textarea name="msg" rows="4" required></textarea></label>
+        </div>
+        <div class="cform__foot"><p class="cform__msg" id="contactMsg" role="status"></p><button class="btn btn--yellow" type="submit">Send message</button></div>
+      </form>
+    <div class="loc__row">
+      <div class="loc__info">
+        <h3 class="loc__sub">Find the workshop</h3>
+        <dl class="loc__dl">
+        <div><dt>Address</dt><dd><span class="ph ph--dark">Street address</span><br>Eltham, London <span class="ph ph--dark">SE9 postcode</span></dd></div>
+        <div><dt>Phone</dt><dd><span class="ph ph--dark">020 0000 0000</span></dd></div>
+        <div><dt>Opening hours</dt><dd>
+          <table class="hours"><tbody>
+            <tr><th scope="row">Monday – Friday</th><td><span class="ph ph--dark">00:00 – 00:00</span></td></tr>
+            <tr><th scope="row">Saturday</th><td><span class="ph ph--dark">00:00 – 00:00</span></td></tr>
+            <tr><th scope="row">Sunday</th><td><span class="ph ph--dark">Closed?</span></td></tr>
+          </tbody></table>
+        </dd></div>
+      </dl>
+        <div class="loc__btns">
+        <a class="btn btn--yellow" href="#book" data-book>Book a Service</a>
+        <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Eltham+Auto+Centre+Eltham+London" target="_blank" rel="noopener">Get directions</a>
+      </div>
+        <p class="note note--dark">Address, phone and hours were not available from a verified source — replace the marked fields.</p>
+      </div>
+      <div class="map" id="map" aria-label="Illustrated map: a car drives to the workshop">
+      <svg id="mapSvg" viewBox="-420 -40 840 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Stylised streets with a car driving to the Eltham Auto Centre pin"><g id="mapCam"></g></svg>
+      <button class="map__replay" id="mapReplay" type="button">Replay route</button>
+      <p class="map__note">Illustrated map — not to scale</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="cta" aria-labelledby="ctaTitle">
+  <div class="cta__img par"><img src="assets/img/still-200.webp" alt="" width="1920" height="1080" loading="lazy"></div>
+  <div class="wrap cta__inner">
+    <h2 class="cta__title reveal" id="ctaTitle">Ready to get more from your drive?</h2>
+    <p class="reveal">Get in touch with our team and let us take care of your vehicle.</p>
+    <a class="btn btn--yellow btn--lg reveal" href="#book" data-book>Book Your Service</a>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="ftr">
+  <div class="wrap ftr__grid">
+    <div class="ftr__brand">
+      <img src="assets/img/logo.png" alt="Eltham Auto Centre" width="944" height="169">
+      <p>Diagnostics, servicing and repairs for drivers in Eltham and South East London.</p>
+    </div>
+    <nav aria-label="Footer"><h3>Explore</h3><a href="#top">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#work">Our Work</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Services" id="ftrSvc"><h3>Services</h3></nav>
+    <div><h3>Contact</h3><p><span class="ph ph--dark">Street address</span><br>Eltham, London SE9</p><p><span class="ph ph--dark">020 0000 0000</span></p><p>Mon–Fri <span class="ph ph--dark">hours</span><br>Sat <span class="ph ph--dark">hours</span></p></div>
+  </div>
+  <div class="wrap ftr__base">
+    <p>© <span id="yr">2026</span> Eltham Auto Centre. All rights reserved.</p>
+    <div class="ftr__soc"><a href="#" aria-label="Instagram (add link)">Instagram</a><a href="#" aria-label="Facebook (add link)">Facebook</a><a href="#" aria-label="Google reviews (add link)">Google</a></div>
+    <p class="ftr__credit">Developed with <span aria-label="love">❤</span> by <a href="https://thesocialnexus.co.uk" target="_blank" rel="noopener">The Social Nexus</a></p>
+  </div>
+  <div class="ftr__marquee" aria-hidden="true"><div class="ftr__track"><span>ELTHAM AUTO CENTRE</span><span>ELTHAM AUTO CENTRE</span><span>ELTHAM AUTO CENTRE</span><span>ELTHAM AUTO CENTRE</span></div></div>
+</footer>
+
+<!-- ============ BOOKING DIALOG ============ -->
+<div class="book" id="book" role="dialog" aria-modal="true" aria-labelledby="bookTitle" hidden>
+  <div class="book__scrim" data-close></div>
+  <form class="book__card" id="bookForm" novalidate>
+    <button type="button" class="book__x" data-close aria-label="Close">×</button>
+    <p class="label label--g">Book a service</p>
+    <h2 id="bookTitle">Tell us about your car.</h2>
+    <div class="book__grid">
+      <label>Name<input name="name" required autocomplete="name"></label>
+      <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+      <label>Registration<input name="reg" autocomplete="off" placeholder="e.g. AB12 CDE"></label>
+      <label>Service<select name="service" id="bookSvc"></select></label>
+      <label>Preferred date<input name="date" type="date"></label>
+      <label class="full">Anything we should know?<textarea name="msg" rows="3"></textarea></label>
+    </div>
+    <button class="btn btn--green" type="submit">Send request</button>
+    <p class="book__msg" id="bookMsg" role="status"></p>
+  </form>
+</div>
+
+<script src="assets/js/vendor/gsap.min.js" defer></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/js/vendor/lenis.min.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
