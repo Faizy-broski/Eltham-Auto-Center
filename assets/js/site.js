@@ -41,7 +41,10 @@ const SERVICES = [
     items:['Gearbox servicing','Gearbox replacement'] },
   { id:'perf', name:'Performance & upgrades', x:89.3, y:52.7, cat:'Vehicle-specific',
     text:'Upgrades planned around your vehicle, with compatibility checked first.',
-    items:['Performance brake discs and pads','Suspension and handling upgrades','Exhaust, intake and cooling upgrades','ECU mapping with compatibility checks'] },
+    items:['Performance brake discs and pads','Suspension and handling upgrades','Exhaust, intake and cooling upgrades'] },
+  { id:'mobile', name:'Mobile mechanic', cat:'We come to you',
+    text:'Mobile diagnostics and repair support at your home or workplace.',
+    items:['On-location fault diagnosis','Battery testing and replacement','Routine servicing and repairs','Vehicle checks'] },
 ];
 
 /* Our Work cards — main services. svc must match a SERVICES name (pre-selects it in the booking form) */
@@ -105,7 +108,7 @@ const io = new IntersectionObserver(es => es.forEach(en => {
   if (!en.isIntersecting) return;
   navLinks.forEach(l => l.classList.toggle('is-on', l.getAttribute('href') === '#' + en.target.id));
 }), { rootMargin: '-45% 0px -50% 0px' });
-['top','about','services','work','contact'].forEach(id => $('#' + id) && io.observe($('#' + id)));
+['top','about','services','mobile-mechanic','work','contact'].forEach(id => $('#' + id) && io.observe($('#' + id)));
 
 /* ------------------------------------------------------------------ FILM */
 if (filmOn) {
@@ -275,7 +278,9 @@ if (filmOn) {
   const fig = $('#svcFig'), stage = $('#svcStage'), card = $('#svcCard');
   stage.insertAdjacentHTML('beforeend', SERVICES.filter(s => s.x != null).map(s =>
     `<button class="hs" data-id="${s.id}" style="left:${s.x}%;top:${s.y}%" aria-label="${esc(s.name)}" aria-controls="svcCard"><i></i></button>`).join(''));
-  $('#ftrSvc').insertAdjacentHTML('beforeend', SERVICES.slice(0, 6).map(s => `<a href="#services">${esc(s.name)}</a>`).join(''));
+  $('#ftrSvc').insertAdjacentHTML('beforeend', SERVICES.map(s => s.id === 'mobile'
+    ? `<a href="#mobile-mechanic">${esc(s.name)}</a>`
+    : `<a href="#services">${esc(s.name)}</a>`).join(''));
   $('#bookSvc').innerHTML = '<option value="">Choose a service</option>' + SERVICES.map(s => `<option>${esc(s.name)}</option>`).join('') + '<option>Not sure — need advice</option>';
 
   let current = null;
@@ -490,7 +495,7 @@ if (filmOn) {
     <g class="mpin" id="mapPin" transform="translate(${dp[0].toFixed(1)} ${dp[1].toFixed(1)})">
       <line y1="0" y2="-62" stroke="#f5c518" stroke-width="2"/>
       <circle cy="-70" r="11" fill="#f5c518"/><circle cy="-70" r="4.5" fill="#0c0e0d"/>
-      <g transform="translate(-186 -128)"><rect width="168" height="46" rx="10" fill="#fff"/><text x="14" y="20" font-family="Manrope,sans-serif" font-weight="600" font-size="14" fill="#121413">Eltham Auto Centre</text><text x="14" y="36" font-family="Inter,sans-serif" font-size="11" fill="#5b605d">Eltham, London SE9</text></g>
+      <g transform="translate(-186 -128)"><rect width="168" height="46" rx="10" fill="#fff"/><text x="14" y="20" font-family="Manrope,sans-serif" font-weight="600" font-size="14" fill="#121413">Eltham Auto Centre</text><text x="14" y="36" font-family="Inter,sans-serif" font-size="11" fill="#5b605d">406a Footscray Road</text></g>
     </g>`;
   const city = $('#mapCity'), car = $('#mapCar'), trail = $('#trail'), trailG = $('#trailGlowP'), pin = $('#mapPin');
   const bEls = $$('#mapCity > g[data-d]');

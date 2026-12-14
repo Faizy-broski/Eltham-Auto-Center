@@ -34,6 +34,10 @@ p{margin:0 0 1em}
 .wrap{width:min(var(--wrap),100% - 2*var(--gut));margin-inline:auto}
 .skip{position:fixed;left:16px;top:-60px;z-index:200;background:var(--yellow);color:#000;padding:10px 14px;border-radius:8px}
 .skip:focus{top:16px}
+.wa-float{position:fixed;right:24px;bottom:24px;z-index:150;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 12px 32px rgba(0,0,0,.28);transition:transform .2s ease,box-shadow .2s ease}
+.wa-float:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,0,0,.34)}
+.wa-float:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wa-float svg{width:32px;height:32px;fill:currentColor}
 :focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -269,6 +273,17 @@ p{margin:0 0 1em}
   .js-film .wcards{position:relative;left:auto;top:auto;transform:none;width:auto;margin:20px var(--gut) 0}.work__hint{display:none}}
 @media (max-width:560px){.wcards{grid-template-columns:1fr}}
 
+/* ---------- mobile mechanic ---------- */
+.mobile-mech{padding:clamp(80px,9vw,130px) 0;background:var(--off);color:var(--dark-ink)}
+.mobile-mech__grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:clamp(40px,7vw,90px);align-items:center}
+.mobile-mech__copy p:not(.label){max-width:56ch;color:var(--dark-mute);font-size:18px}
+.mobile-mech__actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.mobile-mech__list{list-style:none;margin:0;padding:0;border-top:1px solid rgba(18,20,19,.12)}
+.mobile-mech__list li{display:grid;grid-template-columns:minmax(140px,.8fr) 1fr;gap:20px;padding:20px 0;border-bottom:1px solid rgba(18,20,19,.12)}
+.mobile-mech__list strong{font-family:var(--fh);font-size:18px}
+.mobile-mech__list span{color:var(--dark-mute)}
+@media (max-width:760px){.mobile-mech__grid{grid-template-columns:1fr}.mobile-mech__list li{grid-template-columns:1fr;gap:4px}}
+
 /* ---------- reviews ---------- */
 .rev__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
 .rev__ticker{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;outline:none}
@@ -301,6 +316,8 @@ p{margin:0 0 1em}
 .hours th{text-align:left;font-weight:400;padding:3px 16px 3px 0;color:rgba(255,255,255,.85)}
 .hours td{text-align:right;white-space:nowrap}
 .loc__btns{display:flex;gap:12px;flex-wrap:wrap}
+.loc__dl a,.ftr a[href^="tel:"],.ftr a[href^="https://wa.me"]{text-decoration-thickness:1px;text-underline-offset:4px}
+.btn--ghost-dark{color:var(--dark-ink);border-color:rgba(18,20,19,.25)}.btn--ghost-dark::after{background:var(--dark-ink)}.btn--ghost-dark:hover{color:#fff}
 .map{position:relative;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#0b2414,#04100a);min-height:480px;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
 .map::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 80% at 50% 45%,transparent 55%,rgba(2,8,5,.75) 100%)}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
